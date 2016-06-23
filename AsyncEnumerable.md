@@ -1,1 +1,3 @@
-write about async enumerable here
+AsyncEnumerable extensions all run off of the `IAsyncEnumerable<T>` created with `IReliableState.CreateEnumerableAsync`. They work just like traditional linq, except there is only a specific subset of linq queries supported and they all require `ITransactions`. Using them outside of the scope of the transaction that created the async enumerable will cause undefined behavior. The collection can be turned into a list with `ToListAsync`, which can then be used with traditional linq queries, and can be safely used outside of the scope of the transaction. 
+
+The list of queries that were implemented were chosen because there were large performance benefits from doing things properly rather than just calling `ToListAsync` and using traditional linq. We currently support `ToList`, `All`, `Any`, `Select`, `Skip`, `Where`, `First`, `SelectMany`, and `Take`. 
